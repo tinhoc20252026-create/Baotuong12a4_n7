@@ -1,0 +1,237 @@
+body {
+    margin: 0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: linear-gradient(to right,#0099ff, #ffcc00, #0099ff);
+    scroll-behavior: smooth;
+    line-height: 1.8; /* Giãn dòng cho dễ đọc */
+}
+/* NAVBAR */
+#navbar {
+    position: sticky; /* Giữ thanh navbar cố định ở đầu trang khi cuộn xuống */
+    top: 0;
+    background: red; /* đổi màu nền, ví dụ xanh đậm */
+    text-align: center;
+    padding: 15px 50px;  /* để có khoảng trống 2 bên cho cờ */
+    z-index: 1000; /* Đảm bảo navbar luôn nằm trên các phần khác khi chồng lớp */
+    display: flex; /* Dùng Flexbox để sắp xếp các phần tử (cờ và link) */
+    align-items: center; /* Căn giữa các phần tử theo chiều dọc */
+    justify-content: center;  /* Căn giữa các phần tử theo chiều ngang */
+}
+
+/* Link trong navbar */
+#navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+/* Cờ Việt Nam */
+.flag {
+    width: 40px;          /* chỉnh kích thước */
+    height: auto;
+}
+
+.left-flag {
+    margin-right: 15px;
+}
+.right-flag {
+    margin-left: 15px;
+}
+#navbar a:hover {
+    color: #ffcc00;
+}
+
+/* HEADER */
+#header {
+    width: 100vw; /* Chiếm toàn bộ chiều ngang cửa sổ */
+    padding: 0; /* Bỏ padding */
+    margin: 0; /* Bỏ margin */
+}
+.header-img {
+    width: 100%; /* Ảnh chiếm toàn bộ chiều ngang */
+    height: auto; /* Giữ tỉ lệ */
+}
+
+#header h1 {
+    font-size: 50px; /* Chữ lớn hơn */
+    margin-bottom: 15px;
+}
+
+#header h2 {
+    font-size: 28px; /* Chữ lớn hơn */
+}
+
+/* CONTENT */
+#content {
+    width: 70%;
+    margin: 60px auto; /* Giãn cách giữa header và content */
+    padding: 50px; /* Giãn padding bên trong */
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+/* Banner */
+.banner img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 40px; /* Giãn cách với box dưới */
+}
+
+/* Box */
+.box {
+    margin-top: 50px; /* Giãn cách giữa các box */
+    padding: 40px; /* Giãn padding bên trong */
+    background: #fff9e6;
+    border-left: 6px solid #b30000;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+/* Viền màu theo từng mục */
+#tong-quan { border-left-color: #ff3300; }
+#lich-su { border-left-color: #ff9900; }
+#phong-trao { border-left-color: #0099ff; }
+#hoat-dong { border-left-color: #33cc33; }
+#goc-sang-tac { border-left-color: #cc33cc; }
+
+/* Icon trước tiêu đề */
+.box h3::before {
+    content: "★";
+    color: #ffcc00;
+    margin-right: 12px;
+}
+
+/* Gradient tiêu đề và chữ to hơn */
+.box h3 {
+    font-size: 42px; /* Chữ to hơn */
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #b30000, #ffcc00);
+    -webkit-background-clip: text; /*Cắt phần backgroun theo hình dạng chữ. Nghĩa là màu gradient chỉ hiện trên chữ, không hiện cả nền*/
+    -webkit-text-fill-color: transparent; /*Làm chữ trong suốt để nền gradient phía sau hiện ra*/
+}
+
+/* Ảnh */
+.image-small {
+    width: 100%;
+    max-width: 500px;
+    margin: 25px auto; /* Giãn cách ảnh */
+    border-radius: 12px;
+}
+
+/* Form */
+form input, form textarea {
+    width: 100%;
+    padding: 15px; /* To hơn */
+    margin: 12px 0; /* Giãn cách hơn */
+    border-radius: 8px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 16px; /* To hơn */
+}
+
+form button {
+    background: linear-gradient(45deg, #b30000, #ffcc00);
+    color: white;
+    padding: 14px 35px; /* To hơn */
+    border: none;  
+    border-radius: 8px;
+    cursor: pointer;  
+    font-weight: 600;
+    font-size: 16px;  /*To hơn */
+}
+/* border:none là Xóa viền mặc định của nút*/
+/* curso:pointer làKhi rê chuột vào nút → con trỏ biến thành bàn tay*/
+
+form button:hover { 
+    opacity: 0.85; /*làm mờ đi khi rê chuột vào*/
+}
+
+/* FOOTER */
+#footer {
+    text-align: center;
+    background: #111;
+    color: white;
+    padding: 25px;
+    margin-top: 70px;
+}
+.box {
+    position: relative;
+}
+
+/* Container 4 ảnh góc phải*/
+.corner-images {
+    position: absolute; /*Cho phép đặt khối ảnh ở vị trí cố định trong box*/
+    top: 25px;       /* cách top của box */
+    right: 15px;     /* đặt ở góc phải */
+    display: grid; /* layout hình lưới để giúp chia ảnh thành hàng và cột gọn gàng*/
+    grid-template-columns: repeat(2, 140px); /* Tạo 2 cột, mỗi cột rộng 140px,nghĩa là lặp 2 lần mỗi cột 140px*/
+    grid-template-rows: repeat(2, 140px); /*Tạo 2 hàng, mỗi hàng cao 140px,nghĩa là lặp 2 lần mỗi hàng 140px*/
+    gap: 25px;       /* khoảng cách giữa ảnh */
+}
+
+.corner-images img {
+    width: 140px;     
+    height: 140px;
+    object-fit: cover; /*Ảnh sẽ tự cắt để lấp đầy khung vuông mà không méo hình*/
+    border-radius: 15px; /* bo góc */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.35); /*Tạo bóng đổ phía dưới ảnh,rgba(0,0,0,0.35) là màu đen mờ*/
+}
+.poem {
+    background: #fff3e6; /* màu nền nhạt */
+    padding: 20px;
+    margin-top: 25px;
+    border-left: 5px solid #b30000;
+    border-radius: 10px;
+    line-height: 1.8;
+    font-style: italic;
+    font-size: 16px;
+}
+/* Cho các ảnh trong 1 hàng */
+.image-row {
+    display: flex;           /* xếp hàng ngang */
+    gap: 15px;               /* khoảng cách giữa ảnh */
+    justify-content: center; /* canh giữa khối ảnh */
+    margin-top: 20px;
+}
+
+.image-row img {
+    width: 45%;              /* mỗi ảnh chiếm ~45% width */
+    height: auto;            /* giữ tỉ lệ ảnh */
+    border-radius: 12px;    
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+footer {
+    background: #002244;
+    color: white;
+    text-align: center;
+    padding: 30px 0px 20px;
+    position: relative;
+    border-top: 2px solid black;
+}
+
+/* Vị trí logo */
+.footer-logos {
+    position: absolute; /*Cho phép đặt khối ảnh ở vị trí cố định trong box*/
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Kích thước logo */
+.footer-logos img {
+    width: 50px;
+    height: auto;
+    border: 2px solid white;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.footer-logos img:hover {
+    transform: scale(1.1);
+}
